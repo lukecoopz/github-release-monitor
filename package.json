@@ -2,7 +2,6 @@
   "name": "github-release-dashboard",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://lukecoopz.github.io/github-release-monitor",
   "dependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -13,8 +12,6 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
@@ -42,7 +39,6 @@
     "@storybook/preset-create-react-app": "^10.4.2",
     "@storybook/react-webpack5": "^10.4.2",
     "eslint-plugin-storybook": "^10.4.2",
-    "gh-pages": "^6.1.1",
     "prop-types": "^15.8.1",
     "storybook": "^10.4.2",
     "webpack": "^5.107.2"
