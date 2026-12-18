@@ -2,8 +2,6 @@
 
 A simple dashboard tool to monitor GitHub repository releases and track pending changes since the last release. Perfect for teams that manually trigger releases and need visibility into when new changes are ready.
 
-**Live Demo**: [lukecoopz.github.io/github-release-monitor](https://lukecoopz.github.io/github-release-monitor/)
-
 ## Features
 
 - 🔐 **Organization-Restricted Access** - Only organization members can access the dashboard
@@ -15,15 +13,11 @@ A simple dashboard tool to monitor GitHub repository releases and track pending 
 - ⚡ Efficient GraphQL batching (fetches all repos in minimal API calls)
 - 💾 Persistent localStorage caching - no API calls on page refresh
 - 📈 Real-time API usage tracking widget
-- 🌐 **Fully static** - Hosted on GitHub Pages, no server required
+- 🌐 **Fully static** - Runs entirely in the browser, no server required
 
-## Quick Start (GitHub Pages)
+## Quick Start
 
-The app is deployed to GitHub Pages and requires no server setup.
-
-### For Users
-
-1. Visit [lukecoopz.github.io/github-release-monitor](https://lukecoopz.github.io/github-release-monitor/)
+1. Run the app locally (see [Local Development](#local-development))
 2. Create a GitHub Personal Access Token:
    - Go to [github.com/settings/tokens](https://github.com/settings/tokens/new?scopes=repo,read:org&description=Release%20Dashboard)
    - Select scopes: `repo` and `read:org`
@@ -80,29 +74,6 @@ const [repos] = useState([
 ]);
 ```
 
-## Deployment
-
-### Deploy to GitHub Pages
-
-```bash
-npm run deploy
-```
-
-This builds the app and pushes to the `gh-pages` branch.
-
-### GitHub Pages Settings
-
-1. Go to your repo's **Settings** → **Pages**
-2. Set **Source** to: `Deploy from a branch`
-3. Set **Branch** to: `gh-pages` / `/ (root)`
-4. Save and wait 1-2 minutes
-
-### Custom Domain (Optional)
-
-1. Add a `CNAME` file to `public/` with your domain
-2. Update `homepage` in `package.json`
-3. Configure DNS with your domain provider
-
 ## How It Works
 
 1. **Authentication**: User enters their GitHub PAT. The app verifies they're a member of the allowed organization by checking their org memberships.
@@ -127,8 +98,7 @@ This builds the app and pushes to the `gh-pages` branch.
 ```
 github-release-monitor/
 ├── public/
-│   ├── index.html        # HTML template with SPA redirect
-│   ├── 404.html          # GitHub Pages SPA fallback
+│   ├── index.html        # HTML template
 │   └── robot.png         # App icon
 ├── src/
 │   ├── App.js            # Main dashboard component
@@ -175,7 +145,6 @@ github-release-monitor/
 - **Tokens stay local**: Your GitHub PAT is stored only in your browser's localStorage
 - **No server**: All API calls go directly from your browser to GitHub
 - **Org verification**: Users must be members of the configured organization
-- **HTTPS only**: GitHub Pages enforces HTTPS
 
 ## License
 
